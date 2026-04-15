@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나의 유튜브 리포트</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f9f9f9; }
+        h1 { color: #ff0000; }
+        .video-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .video-title { font-weight: bold; font-size: 1.1em; text-decoration: none; color: #333; }
+        .video-title:hover { color: #ff0000; }
+    </style>
+</head>
+<body>
+    <h1>📺 최신 유튜브 리포트</h1>
+    <div id="video-list">데이터를 불러오는 중...</div>
+
+    <script>
+        // 아까 만든 youtube_data.json 파일을 읽어오는 마법
+        fetch('youtube_data.json')
+            .then(response => response.json())
+            .then(data => {
+                const listDiv = document.getElementById('video-list');
+                listDiv.innerHTML = ''; // 글자 지우기
+
+                data.forEach(video => {
+                    const card = `
+                        <div class="video-card">
+                            <a href="${video.url}" target="_blank" class="video-title">${video.title}</a>
+                        </div>
+                    `;
+                    listDiv.innerHTML += card;
+                });
+            })
+            .catch(error => {
+                document.getElementById('video-list').innerText = '데이터를 불러오지 못했습니다.';
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
